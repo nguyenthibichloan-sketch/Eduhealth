@@ -124,7 +124,7 @@ body.bad {
 } 
 
  /* ===== THANH BMI ===== */
-.bmi-bar {
+#bmiSection {
   display: none;
   position: relative;
   display: flex;
@@ -234,6 +234,7 @@ function tinhKetQua() {
     alert("Nhập thiếu thông tin rồi kìa 😠");
     return;
   }
+	// ===== CHỈ HIỆN THANH BMI KHI ĐỦ THÔNG TIN =====
     document.getElementById("bmiSection").style.display = "flex";
   
   if (heightCm < 50 || heightCm > 250) {
@@ -550,5 +551,6 @@ document.getElementById("meo").innerHTML = "";
 } </script>
 </body>
 </html>
+
 
 

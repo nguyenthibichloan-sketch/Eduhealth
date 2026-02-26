@@ -125,6 +125,7 @@ body.bad {
 
  /* ===== THANH BMI ===== */
 .bmi-bar {
+  display: none;
   position: relative;
   display: flex;
   height: 55px;
@@ -156,7 +157,7 @@ body.bad {
   height: 75px;
   background: #333;
   border-radius: 5px;
-  transition: left 0.6s ease;
+  transition: left 0.8s cubic-bezier(.4,2,.6,1);
 }
 
 </style>
@@ -217,8 +218,7 @@ body.bad {
 
 function tinhKetQua() {
   let diem = 0;
-  
-  document.getElementById("bmiSection").style.display = "flex";
+
 
   let age = Number(document.getElementById("age").value);
   let heightCm = Number(document.getElementById("height").value);
@@ -233,7 +233,9 @@ function tinhKetQua() {
   if (!age || !weight || !heightCm || !nuoc ||isNaN(vandong)|| !ngu || !gioNgu || !dt) {
     alert("Nhập thiếu thông tin rồi kìa 😠");
     return;
-  } 
+  }
+    document.getElementById("bmiSection").style.display = "flex";
+  
   if (heightCm < 50 || heightCm > 250) {
   alert("Chiều cao nhập chưa hợp lý nha 😅");
   return;
@@ -256,7 +258,7 @@ function tinhKetQua() {
   // ===== DI CHUYỂN VẠCH BMI =====
 let bmiNumber = parseFloat(bmi);
 
-// Giới hạn hiển thị từ 10 đến 40
+// Giới hạn hiển thị từ 10 đến 60
 let minBMI = 10;
 let maxBMI = 60;
 
@@ -363,7 +365,7 @@ if (ngu >= 7 && ngu <= 9) {
   let nguTot = [
     "😴 Thời gian ngủ của bạn rất hợp lý luôn á.",
     "🌙 Giấc ngủ của bạn đang ở mức lý tưởng.",
-    "💤 Ngủ đủ giúp bạn học tập hiệu quả hơn đó."
+    "💤 Ngủ đủ giúp bạn học tập hiệu quả hơn á."
   ];
 
   chiTiet += nguTot[Math.floor(Math.random() * nguTot.length)] + "<br>";
@@ -548,4 +550,5 @@ document.getElementById("meo").innerHTML = "";
 } </script>
 </body>
 </html>
+
 
